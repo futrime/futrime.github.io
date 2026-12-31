@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogStage from '../../components/BlogStage.astro';
+import { getPosts, langs, type Post } from '../../lib/posts';
+import '../../styles/blog.css';
+
+const posts = await getPosts();
+const years = Map.groupBy(posts, (p: Post) => p.day.slice(0, 4));
+---
+<Base title="Blog · Zijian Zhang" description="Posts by Zijian Zhang (张子健)." path="/blog/">
+  <section class="blog-hero">
+    <BlogStage />
+    <div class="wrap">
+      <div class="lede">
+        <h1 class="a-text" style="--i:0">Blog</h1>
+        <p class="a-text" style="--i:1">Notes from years of tinkering: servers, networks, Docker, Minecraft and whatever I was learning at the time. Most posts are in Chinese.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="filters">
+      <button class="on" aria-pressed="true" data-f="all">All <span>{posts.length}</span></button>
+      {Object.entries(langs).map(([lang, name]) => (
+        <button aria-pressed="false" data-f={lang}>{name} <span>{posts.filter(p => p.lang === lang).length}</span></button>
+      ))}
+    </div>
+    <div class="archive">
+      {[...years].map(([year, list]) => (
+        <section class="year">
+          <h2 class="y">{year}</h2>
+          <ol class="rows">
+            {list.map(p => (
+              <li data-lang={p.lang}>
+                <span class="when">{p.day.slice(5).replace('-', '.')}</span>
+                <a class="what" href={p.url}><b>{p.title}</b>{p.description && <span class="sub">{p.description}</span>}</a>
+                <span class="lang narrow">{p.lang.toUpperCase()}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(b => {
+      b.classList.toggle('on', b === button);
+      b.setAttribute('aria-pressed', String(b === button));
+    });
+    const lang = button.dataset.f;
+    document.querySelectorAll<HTMLElement>('.archive li').forEach(li => { li.hidden = lang !== 'all' && li.dataset.lang !== lang; });
+    document.querySelectorAll<HTMLElement>('.archive .year').forEach(y => { y.hidden = !y.querySelector('li:not([hidden])'); });
+  }));
+</script>

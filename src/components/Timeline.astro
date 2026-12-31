@@ -1,0 +1,8 @@
+---
+import type { Entry } from '../data/career';
+interface Props { entries: Entry[]; class?: string }
+const { entries, class: extra } = Astro.props;
+---
+<ol class:list={['axis', extra]}>
+  {entries.map(e => <li data-rv><span class="when">{e.when}</span><p><b>{e.where}</b>{e.what}</p></li>)}
+</ol>

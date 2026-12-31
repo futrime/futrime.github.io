@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeStage from '../components/HomeStage.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Timeline from '../components/Timeline.astro';
+import { news } from '../data/news';
+import { publications } from '../data/publications';
+import { humanize, ecosystem } from '../data/projects';
+import { experience, education } from '../data/career';
+import '../styles/home.css';
+
+const me = 'Zijian Zhang';
+const github = 'https://github.com/';
+---
+<Base
+  title="Zijian Zhang · 张子健"
+  description="Zijian Zhang (张子健), Ph.D. student at the College of AI, Tsinghua University, and research intern at NVIDIA. Agent flows, agentic coding and LLM reasoning."
+  ogDescription="Ph.D. student at Tsinghua University · Research intern at NVIDIA · Lead of Humanize"
+  ogType="profile"
+  path="/"
+>
+  <section class="hero" aria-labelledby="name">
+    <HomeStage />
+    <div class="wrap intro">
+      <div>
+        <h1 class="a-text" style="--i:0" id="name">Zijian Zhang <span lang="zh">张子健</span></h1>
+        <p class="a-text" style="--i:1">I am a Ph.D. student at the <strong>College of AI, Tsinghua University</strong>, and a research intern at <strong>NVIDIA</strong> in Singapore. I lead <a class="ln" href="https://github.com/humanfia/humanize">Humanize</a>, an open-source agent flow system.</p>
+        <p class="a-text" style="--i:2">I build flows around coding agents, so that the agents we already have can carry long, hard work to the finish: software, machine-learning engineering, olympiad mathematics and formal proofs. I also work on LLM reasoning and efficient inference.</p>
+        <ul class="links a-text" style="--i:3">
+          <li><a class="ln" href="mailto:andy.zijian.zhang@outlook.com">Email</a></li>
+          <li><a class="ln" href="https://scholar.google.com/citations?user=TyZxrvsAAAAJ">Google Scholar</a></li>
+          <li><a class="ln" href="https://github.com/futrime">GitHub</a></li>
+          <li><a class="ln" href="https://humanfia.ai">Humanfia</a></li>
+          <li><a class="ln" href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="news" aria-labelledby="h-news">
+    <div class="wrap">
+      <SectionHead id="h-news" title="News" />
+      <ol class="news">
+        {news.map(n => <li data-rv><time datetime={n.date}>{n.date.replace('-', '.')}</time><p set:html={n.html.replaceAll('<a ', '<a class="ln" ')} /></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="publications" aria-labelledby="h-pubs">
+    <div class="wrap">
+      <SectionHead id="h-pubs" title="Selected publications" />
+      <ol class="pubs">
+        {publications.map((p, i) => (
+          <li data-rv>
+            <span class="no" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3><a href={Object.values(p.links)[0]}>{p.title}</a></h3>
+              <p class="by">{p.authors.map((a, j) => <>{j > 0 && ', '}{a === me ? <strong>{a}</strong> : a}</>)}</p>
+              <p class="at"><span class="narrow">{p.venue}</span>{Object.entries(p.links).map(([label, url]) => <a class="ln" href={url} aria-label={`${label}: ${p.title}`}>{label}</a>)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block band" id="projects" aria-labelledby="h-proj">
+    <div class="wrap">
+      <SectionHead id="h-proj" title="Projects" />
+      <div class="tiles">
+        <a class="tile wipe big" href={github + humanize.repo} style="--wipe:#1f5458" data-rv>
+          <svg viewBox="40 0 360 220" aria-hidden="true"><g transform="rotate(-14 200 110)">
+            <g class="turn" fill="none" stroke-width="20"><path d="M290 110A90 90 0 1 1 245 32" stroke="#6dbcae"/><path d="M258 110A58 58 0 1 0 229 160" stroke="#e8b44c"/></g>
+            <rect class="glide" x="60" y="101" width="330" height="18" fill="#fbf8f4"/><circle cx="200" cy="110" r="22" fill="#d9808f"/></g></svg>
+          <span class="role">{humanize.role}</span>
+          <h3>{humanize.name}</h3>
+          <p>{humanize.summary}</p>
+          <span class="meta">{humanize.repo}<span>{humanize.stars} stars</span></span>
+        </a>
+        <article class="tile eco" data-rv>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><g class="stack"><path d="M8 84L108 59V69L8 94Z" fill="var(--gold)"/><path d="M8 62L108 37V47L8 72Z" fill="var(--teal)"/><path d="M8 40L108 15V25L8 50Z" fill="var(--ink)"/></g></svg>
+          <h3><a href="https://github.com/LiteLDev">LeviLamina ecosystem</a></h3>
+          <p>LeviLamina is the modding system for Minecraft: Bedrock Edition. I build the parts around it that players, server owners and mod developers rely on.</p>
+          <ul>
+            {ecosystem.map((p, i) => (
+              <li><a class="wipe" href={github + p.repo} style={`--wipe:var(--${i % 2 ? 'gold' : 'teal'}-soft)`}>
+                <h4>{p.name}</h4><span class="role">{p.stars} stars</span>
+                <p>{p.summary} <span class="role">{p.role}.</span></p>
+              </a></li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block paths" id="experience" aria-label="Experience and education">
+    <div class="wrap">
+      <div>
+        <SectionHead title="Experience" />
+        <Timeline entries={experience} />
+      </div>
+      <div id="education">
+        <SectionHead title="Education" />
+        <Timeline entries={education} class="edu" />
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="footer-note">Last updated <time datetime="2026-12-31">Dec 31, 2026</time></Fragment>
+</Base>

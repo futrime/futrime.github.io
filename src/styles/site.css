@@ -1,0 +1,127 @@
+/* zjzh.me: tokens and pieces shared by the home page and the blog.
+   Constructivism in Hyacine's colours. Every diagonal on the site is --tilt. */
+:root{
+  color-scheme:light dark;
+  --tilt:-14deg;
+  /* Hyacine: the teal of her hair tips pushed towards wind green, the gold of her dress and her sun.
+     Rose, from her hair roots, is a single accent: one shape per page, never striped with or set beside
+     a light teal, because pale pink, pale blue and white together read as a flag. */
+  --teal-deep:#1f6f73; --teal:#3f9e9b; --mint:#9ad9c6;
+  --gold:#e8b44c; --gold-lit:#f4d48a; --rose:#d9808f;
+  --ink:#17303f; --ink-2:#4a606d; --hair-line:rgb(23 48 63 / .2);
+  --bg:#fbf8f4; --paper:#fff;
+  --sun:#e8b44c; --band:#6dbcae; --teal-soft:#d5ede4; --gold-soft:#fae8bf;
+  --deep:#17303f; --on-deep:#fbf8f4; --on-deep-2:#b9d0d6;
+  --rainbow-o:1;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Archivo Variable","Helvetica Neue",Arial,var(--cjk),sans-serif;
+  --cjk:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC";
+  --out:cubic-bezier(.2,.7,.15,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#eaf4f5; --ink-2:#a6bbc3; --hair-line:rgb(234 244 245 / .2);
+    --bg:#0f1d27; --paper:#172a36;
+    --sun:#8f6a26; --band:#17494a; --teal-soft:#1b4543; --gold-soft:#4a3c1c;
+    --deep:#08131b; --rainbow-o:.55;
+  }
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.42;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,100% - 64px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:30;background:var(--deep);color:var(--on-deep);padding:10px 16px}
+.skip:focus{top:12px}
+.narrow{font-stretch:70%;font-weight:600;letter-spacing:.02em}
+
+h1{font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+h1 span{font:400 21px/1 var(--cjk),sans-serif;letter-spacing:.08em;color:var(--ink-2);margin-left:6px}
+
+/* a link whose underline is drawn along its own axis */
+.ln{background:linear-gradient(var(--teal),var(--teal)) 0 100%/100% 2px no-repeat,
+  linear-gradient(var(--teal-soft),var(--teal-soft)) 0 100%/0 100% no-repeat;transition:background-size .4s var(--out)}
+.ln:hover,.ln:focus-visible{background-size:100% 2px,100% 100%}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);view-transition-name:site-top}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-stretch:108%}
+.logo i{width:26px;height:12px;background:linear-gradient(90deg,var(--teal) 62%,var(--gold) 62%);transform:skewX(var(--tilt));transition:width .4s var(--out)}
+.logo:hover i{width:38px}
+.top nav{position:relative;display:flex;gap:22px}
+.top nav a{position:relative;padding:6px 0;font-weight:600;font-stretch:88%}
+.top nav a::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--gold);
+  transform:skewX(var(--tilt)) scaleX(0);transform-origin:0 50%;transition:transform .35s var(--out)}
+.top nav a:hover::after,.top nav:not(.tracked) a[aria-current]::after{transform:skewX(var(--tilt)) scaleX(1)}
+.top nav .mark{position:absolute;left:0;bottom:0;height:5px;width:100px;background:var(--gold);transform-origin:0 50%;
+  opacity:0;transition:transform .5s var(--out),opacity .3s}
+.menu{display:none;font:inherit;font-weight:700;color:inherit;background:none;border:2px solid var(--ink);padding:7px 14px;cursor:pointer}
+
+/* ---------- constructivist stage (SVG) ---------- */
+.stage svg{display:block;width:100%;max-width:1440px;margin-inline:auto;overflow:visible}
+.stage .rainbow{opacity:var(--rainbow-o)}
+.stage g,.stage path,.stage circle,.stage rect{transform-box:view-box}
+.a-beam{transform-box:fill-box!important;transform-origin:0 50%}
+.stage .f path{transform-box:fill-box;transform-origin:0 50%}
+
+/* ---------- footer ---------- */
+.foot{margin-top:calc(28px + 4vw);background:var(--deep);color:var(--on-deep);position:relative}
+.foot::before{content:"";position:absolute;left:0;bottom:100%;width:16vw;height:4vw;margin-bottom:-1px;background:var(--deep);clip-path:polygon(0 0,0 100%,100% 100%)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;padding:16px 0 20px}
+.foot p{color:var(--on-deep-2);font-size:14px}
+.foot b{display:block;color:var(--on-deep);font-size:18px;font-weight:800;line-height:1.3}
+.foot nav{display:flex;gap:24px;font-weight:600}
+.foot .ln{background-image:linear-gradient(var(--teal),var(--teal)),linear-gradient(#2c5263,#2c5263)}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* entrance: each part travels along its own axis, once per visit */
+  .a-beam{animation:slide 1s var(--out) both}
+  .a-sun{animation:rise .95s .2s var(--out) both}
+  .a-arc{animation:sweep 1s calc(.32s + var(--i)*55ms) var(--out) both}
+  .a-feather{animation:unfold .8s calc(.5s + var(--i)*60ms) var(--out) both}
+  .a-wedge{animation:pierce .9s .3s var(--out) both}
+  .a-text{animation:up .7s calc(.45s + var(--i)*70ms) var(--out) both}
+  .seen :is(.a-beam,.a-sun,.a-arc,.a-feather,.a-wedge,.a-text){animation:none}
+  @keyframes slide{from{transform:scaleX(0)}}
+  @keyframes rise{from{transform:translateY(420px)}}
+  @keyframes sweep{from{transform:rotate(-190deg)}}
+  @keyframes unfold{from{transform:scaleX(0)}}
+  @keyframes pierce{from{transform:translateX(-1600px)}}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}}
+  /* rest: a slow breath */
+  .idle-arc{animation:breathe 16s 1.6s ease-in-out infinite alternate}
+  .f{animation:breathe calc(12s + var(--i)*1s) 1.6s ease-in-out infinite alternate}
+  @keyframes breathe{to{transform:rotate(2deg)}}
+  .paused *{animation-play-state:paused!important}
+  /* scroll reveals; motion.js adds .rv, so without it nothing is hidden */
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .6s var(--out),transform .6s var(--out);transition-delay:calc(var(--i,0)*40ms)}
+  .rv.in{opacity:1;transform:none}
+  .rv-x{transform:translateX(-12px)}
+  .rv-bar{opacity:1;transform:scaleX(0);transform-origin:0 50%;transition-duration:.9s}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  @view-transition{navigation:none}
+}
+
+@media (max-width:760px){
+  .wrap{width:calc(100% - 40px)}
+  .stage svg{width:172%}
+  .js .menu{display:block}
+  .top .wrap{flex-wrap:wrap;gap:0 24px;padding-block:8px}
+  .top nav{flex-wrap:wrap;gap:4px 22px;padding-bottom:10px}
+  .js .top nav{display:none;width:100%;flex-direction:column;gap:0;padding:4px 0 16px}
+  .js .top nav.open{display:flex}
+  .js .top nav a{padding:12px 0;font-size:20px;border-top:1px solid var(--hair-line)}
+  .js .top nav a::after{width:48px;right:auto}
+  .top nav .mark{display:none}
+}
