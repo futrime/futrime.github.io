@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--pink)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2022.11.13 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2022.11.13, 中文</p>
       <h1>Debian永久禁用Swap</h1>
       <p class="lede">如果只是运行swapoff，重启后Swap又回来了</p>
-      <div class="tags"><span class="chip">Swap</span><span class="chip">Debian</span><span class="chip">禁用</span><span class="chip">swapoff</span></div>
+      <div class="tags"><span>Swap</span><span>Debian</span><span>禁用</span><span>swapoff</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/0a40d8b377bd.jpg" alt=""></figure>
     <div class="prose zh">
@@ -43,12 +57,14 @@
 
 <p>一般来说，服务名是<code>dev-*.swap</code>的形式。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2022-12-13-ros无法安装的解决方案/"><span class="mono">← Newer</span>ROS无法安装的解决方案</a><a class="next" href="/blog/2022-11-04-ubuntu通过xrdp实现远程桌面连接/"><span class="mono">Older →</span>Ubuntu通过xrdp实现远程桌面连接</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2022-12-13-ros无法安装的解决方案/"><span>Newer</span><b>ROS无法安装的解决方案</b></a><a class="next" href="/blog/2022-11-04-ubuntu通过xrdp实现远程桌面连接/"><span>Older</span><b>Ubuntu通过xrdp实现远程桌面连接</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

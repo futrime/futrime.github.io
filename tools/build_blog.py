@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "blog-src"
 OUT = ROOT / "blog"
 LANGS = {"en": "English", "zh": "中文"}
-ACCENTS = ["var(--teal)", "var(--pink)", "var(--sky)", "var(--gold)", "var(--lilac)"]
+ACCENTS = ["var(--teal)", "var(--pink)", "var(--mauve)"]
 e = html.escape
 
 
@@ -110,21 +110,36 @@ def page(title: str, desc: str, body: str, lang: str = "en", canonical: str = ""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 {head}
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 {body}
-  <footer class="mono">
-    <span>© {dt.date.today().year} Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© {dt.date.today().year}</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>
 """
@@ -132,22 +147,23 @@ def page(title: str, desc: str, body: str, lang: str = "en", canonical: str = ""
 
 def post_html(p: dict, idx: int, prev: dict | None, nxt: dict | None) -> str:
     accent = ACCENTS[idx % len(ACCENTS)]
-    tags = "".join(f'<span class="chip">{e(t)}</span>' for t in p["tags"])
+    tags = "".join(f'<span>{e(t)}</span>' for t in p["tags"])
     lede = f'<p class="lede">{e(p["description"])}</p>' if p["description"] else ""
     cover = f'<figure class="cover"><img src="{e(p["image"])}" alt=""></figure>' if p["image"] else ""
     nav = '<nav class="pager">'
-    nav += (f'<a class="prev" href="/blog/{prev["slug"]}/"><span class="mono">← Newer</span>{e(prev["title"])}</a>'
+    nav += (f'<a class="prev" href="/blog/{prev["slug"]}/"><span>Newer</span><b>{e(prev["title"])}</b></a>'
             if prev else "<span></span>")
-    nav += (f'<a class="next" href="/blog/{nxt["slug"]}/"><span class="mono">Older →</span>{e(nxt["title"])}</a>'
+    nav += (f'<a class="next" href="/blog/{nxt["slug"]}/"><span>Older</span><b>{e(nxt["title"])}</b></a>'
             if nxt else "<span></span>")
     nav += "</nav>"
     body = f"""
-  <article class="post" style="--accent:{accent}">
+  <article class="post wrap" style="--accent:{accent}">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · {p['date'].strftime('%Y.%m.%d')} · {LANGS[p['lang']]}</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, {p['date'].strftime('%Y.%m.%d')}, {LANGS[p['lang']]}</p>
       <h1>{e(p['title'])}</h1>
       {lede}
       <div class="tags">{tags}</div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     {cover}
     <div class="prose{' zh' if p['lang'] == 'zh' else ''}">
@@ -170,32 +186,39 @@ def index_html(posts: list[dict]) -> str:
             f"""<li data-lang="{p['lang']}"><span class="when">{p['date'].strftime('%m.%d')}</span>"""
             f"""<a class="what" href="/blog/{p['slug']}/"><b>{e(p['title'])}</b>"""
             + (f"""<span class="sub">{e(p['description'])}</span>""" if p["description"] else "")
-            + f"""</a><span class="lang mono">{p['lang'].upper()}</span></li>"""
+            + f"""</a><span class="lang narrow">{p['lang'].upper()}</span></li>"""
             for p in ps)
         rows.append(f"""<section class="year" data-year="{y}"><h2 class="y">{y}</h2><ol class="rows">{items}</ol></section>""")
     filters = "".join(
-        f'<button class="mono" data-f="{k}">{v} <span>{counts[k]}</span></button>' for k, v in LANGS.items())
+        f'<button aria-pressed="false" data-f="{k}">{v} <span>{counts[k]}</span></button>' for k, v in LANGS.items())
     body = f"""
-  <div class="blog-hero">
-    <div>
-      <div class="kicker mono"><b></b>Notes · 2019 – {posts[0]['date'].year}</div>
-      <h1>Blog</h1>
-      <p class="lede">Notes from years of tinkering: servers, networks, Docker, Minecraft and whatever I was learning at the time. Most posts are in Chinese.</p>
+  <section class="blog-hero">
+    <h1 class="sr">Blog</h1>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 1440 480">
+        <g transform="translate(0 440) rotate(-14)">
+          <g data-depth="-6" data-slide="40"><circle class="a-sun" cx="900" cy="-40" r="150" fill="var(--sun)"/></g>
+          <g data-depth="7" data-slide="140">
+            <g transform="translate(1080 -66)"><g class="f" style="--i:0"><path class="a-feather" style="--i:0" d="M0 0H430L408 -24H0Z" fill="var(--teal-lit)"/></g></g>
+            <g transform="translate(1070 -102) rotate(-5)"><g class="f" style="--i:1"><path class="a-feather" style="--i:1" d="M0 0H350L328 -24H0Z" fill="var(--mauve)"/></g></g>
+            <g transform="translate(1050 -138) rotate(-10)"><g class="f" style="--i:2"><path class="a-feather" style="--i:2" d="M0 0H250L228 -24H0Z" fill="var(--pink)"/></g></g>
+          </g>
+          <g data-depth="2" data-slide="-40">
+            <rect class="a-beam" x="-600" y="-40" width="2900" height="52" fill="var(--ink)"/>
+            <text class="a-name" style="--i:0" x="66" y="-60" font-size="226" textLength="806" lengthAdjust="spacingAndGlyphs" fill="var(--ink)">BLOG</text>
+          </g>
+        </g>
+      </svg>
     </div>
-    <svg class="mini" viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="120" cy="80" r="46" fill="var(--sky)"/>
-      <rect x="10" y="118" width="190" height="22" fill="var(--ink)" transform="rotate(-24 105 129)"/>
-      <rect x="28" y="22" width="34" height="34" fill="var(--pink)" transform="rotate(12 45 39)"/>
-      <rect x="150" y="150" width="34" height="8" fill="var(--teal)"/>
-      <rect x="30" y="170" width="80" height="8" fill="var(--gold)"/>
-      <rect x="30" y="184" width="48" height="8" fill="var(--lilac)"/>
-    </svg>
-  </div>
-  <div class="filters"><button class="mono on" data-f="all">All <span>{len(posts)}</span></button>{filters}</div>
+    <div class="wrap"><p class="lede a-text" style="--i:0">Notes from years of tinkering: servers, networks, Docker, Minecraft and whatever I was learning at the time. Most posts are in Chinese.</p></div>
+  </section>
+  <div class="wrap">
+  <div class="filters"><button class="on" aria-pressed="true" data-f="all">All <span>{len(posts)}</span></button>{filters}</div>
   <div class="archive">{''.join(rows)}</div>
+  </div>
   <script>
     document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {{
-      document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.filters button').forEach(x => {{ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }});
       const f = b.dataset.f;
       document.querySelectorAll('.archive li').forEach(li => li.hidden = f !== 'all' && li.dataset.lang !== f);
       document.querySelectorAll('.archive .year').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));

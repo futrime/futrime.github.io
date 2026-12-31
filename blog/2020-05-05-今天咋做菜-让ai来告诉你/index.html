@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--pink)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.05.05 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.05.05, 中文</p>
       <h1>今天咋做菜？让AI来告诉你！</h1>
       <p class="lede">疫情期间宅在家里总是要做饭（虽然已经过去了），每天做同样的菜倍感厌烦，想自己做个新的菜，又苦于不会做。现在，一个（近乎）完美的解决方案来了：让AI帮你生成菜谱。</p>
-      <div class="tags"><span class="chip">AI</span><span class="chip">机器学习</span><span class="chip">深度学习</span><span class="chip">RecipeGPT</span><span class="chip">GPT</span><span class="chip">菜谱</span></div>
+      <div class="tags"><span>AI</span><span>机器学习</span><span>深度学习</span><span>RecipeGPT</span><span>GPT</span><span>菜谱</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/0cd48cc6d61c.png" alt=""></figure>
     <div class="prose zh">
@@ -43,12 +57,14 @@
 <p>有一说一，生成的菜谱有种比较千篇一律的感觉，而且都是偏欧美的菜谱，大概是模型规模比较小而且训练数据主要是欧美菜谱。不过，对于在一个公开免费的网站上面的东西来说，质量很不错了。</p>
 <p>再说说右边那个的功能。右边那个是当你输入你想做的东西以及你家里有的所有原材料时，为你生成需要使用的东西，然后可以复制去用左边那个去生成，这样效果好一些。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-05-06-聊聊国际化和本地化/"><span class="mono">← Newer</span>聊聊国际化和本地化</a><a class="next" href="/blog/2020-05-04-rss订阅-高效地阅读各种内容网站/"><span class="mono">Older →</span>RSS订阅——高效地阅读各种内容网站</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-05-06-聊聊国际化和本地化/"><span>Newer</span><b>聊聊国际化和本地化</b></a><a class="next" href="/blog/2020-05-04-rss订阅-高效地阅读各种内容网站/"><span>Older</span><b>RSS订阅——高效地阅读各种内容网站</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

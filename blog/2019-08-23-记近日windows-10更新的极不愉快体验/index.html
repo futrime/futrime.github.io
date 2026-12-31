@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--sky)">
+  <article class="post wrap" style="--accent:var(--pink)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2019.08.23 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2019.08.23, 中文</p>
       <h1>记近日Windows 10更新的极不愉快体验</h1>
       <p class="lede">最近我跟Windows更新发生了很不愉快的事情。我想要是我对计算机并不了解，恐怕我就要把这台笔记本电脑电脑搬去电脑城花几百人民币处理了吧。即使我对Windows 10系统有一定的了解，我仍然是花了3天（8月19日~8月22日）才把系统弄好。</p>
-      <div class="tags"><span class="chip">Windows 10</span><span class="chip">自动更新</span></div>
+      <div class="tags"><span>Windows 10</span><span>自动更新</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/28e8ca38564d.png" alt=""></figure>
     <div class="prose zh">
@@ -83,12 +97,14 @@
 <p>三天时间，本来可以做很多事情的，但是都浪费在一个小小的Windows更新上了。奉劝以后如果要更新Windows，果断还是使用Windows官方安装器下载系统进行WIM完全更新，而不要使用ESD增量更新（也就是自动更新）了。</p>
 <p>但是我很高兴的是，至少我还懂一些Windows这方面的知识，不然我可能就要破费几百人民币去维修电脑了。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2019-08-30-从windows-7到windows-10/"><span class="mono">← Newer</span>从Windows 7到Windows 10</a><a class="next" href="/blog/2019-08-10-转载-serveo-一款简单的内网穿透工具-无需安装即可使用/"><span class="mono">Older →</span>Serveo：一款简单的内网穿透工具，无需安装即可使用</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2019-08-30-从windows-7到windows-10/"><span>Newer</span><b>从Windows 7到Windows 10</b></a><a class="next" href="/blog/2019-08-10-转载-serveo-一款简单的内网穿透工具-无需安装即可使用/"><span>Older</span><b>Serveo：一款简单的内网穿透工具，无需安装即可使用</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

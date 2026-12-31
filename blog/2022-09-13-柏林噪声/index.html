@@ -13,25 +13,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.querySelector('.prose'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--pink)">
+  <article class="post wrap" style="--accent:var(--mauve)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2022.09.13 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2022.09.13, 中文</p>
       <h1>柏林噪声与MC</h1>
       <p class="lede">简单介绍柏林噪声的算法</p>
-      <div class="tags"><span class="chip">Minecraft</span><span class="chip">噪声算法</span></div>
+      <div class="tags"><span>Minecraft</span><span>噪声算法</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/6ba0521a8f82.png" alt=""></figure>
     <div class="prose zh">
@@ -143,12 +157,14 @@
 <p>[3] <a href="https://www.mcbbs.net/thread-1344686-1-1.html" target="_blank" rel="noopener">关于柏林噪声，你可这样理解 - 编程开发 - Minecraft(我的世界)中文论坛 -</a></p>
 <p>[4] <a href="https://wenku.baidu.com/view/04c372cafbc75fbfc77da26925c52cc58ad69052.html" target="_blank" rel="noopener">柏林噪声（PerlinNoise） - 百度文库</a></p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2022-09-17-start-blogging-with-hugo-and-github-pages/"><span class="mono">← Newer</span>Start Blogging with Hugo and GitHub Pages</a><a class="next" href="/blog/2022-09-12-minecraft基岩版开服简明教程/"><span class="mono">Older →</span>Minecraft基岩版开服简明教程</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2022-09-17-start-blogging-with-hugo-and-github-pages/"><span>Newer</span><b>Start Blogging with Hugo and GitHub Pages</b></a><a class="next" href="/blog/2022-09-12-minecraft基岩版开服简明教程/"><span>Older</span><b>Minecraft基岩版开服简明教程</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

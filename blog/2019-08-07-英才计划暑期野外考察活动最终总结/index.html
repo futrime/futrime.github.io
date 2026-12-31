@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2019.08.07 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2019.08.07, 中文</p>
       <h1>英才计划暑期野外考察活动最终总结</h1>
       <p class="lede">本次活动收益颇多。虽然大多数内容并不是与我的主课学科或英才计划学科有直接关系，但这些知识大多是我所从未见闻的，拓展了我的知识面。在学习的过程中，必然存在一定的知识断层，这令我无法很好的吸收老师所讲解的知识。但是老师们都十分平易近人、和蔼可亲，愿意为我讲解我所不了解的知识。或许在大学前，这是拓展我的知识面的最好途径。</p>
-      <div class="tags"><span class="chip">英才计划</span></div>
+      <div class="tags"><span>英才计划</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/cd08e4d81bf4.jpg" alt=""></figure>
     <div class="prose zh">
@@ -38,12 +52,14 @@
 <p><img loading="lazy" alt="WeChat Image_20190808103234.jpg" src="/blog/img/75a19f50f74b.jpg" /></p>
 <p>对比半年前的冬令营，我的知识储备明显拓展了，更大的知识储备使我能够自然地地与同学们交流、共同学习而没有知识储备的障碍，这也为我带来了更大的自信。虽然都是面对全国各地的优秀同学，但是我不再感到忧虑、担心、自卑。这样的心态变化使得我能够从容地和同学们相处、娱乐、学习、打成一片。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2019-08-10-转载-serveo-一款简单的内网穿透工具-无需安装即可使用/"><span class="mono">← Newer</span>Serveo：一款简单的内网穿透工具，无需安装即可使用</a><a class="next" href="/blog/2019-07-28-nanopi-neo上手评测-二-性能评估/"><span class="mono">Older →</span>NanoPi NEO上手评测（二）——性能评估</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2019-08-10-转载-serveo-一款简单的内网穿透工具-无需安装即可使用/"><span>Newer</span><b>Serveo：一款简单的内网穿透工具，无需安装即可使用</b></a><a class="next" href="/blog/2019-07-28-nanopi-neo上手评测-二-性能评估/"><span>Older</span><b>NanoPi NEO上手评测（二）——性能评估</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

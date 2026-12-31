@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--gold)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2021.01.31 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2021.01.31, 中文</p>
       <h1>ReadTheDocs快速上手</h1>
       <p class="lede">难道ReadTheDocs就只能用来写项目文档么？当然不是咯！</p>
-      <div class="tags"><span class="chip">ReadTheDocs</span><span class="chip">文档</span><span class="chip">创作</span><span class="chip">GitBook</span><span class="chip">Sphinx</span></div>
+      <div class="tags"><span>ReadTheDocs</span><span>文档</span><span>创作</span><span>GitBook</span><span>Sphinx</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/4524679fc6d6.png" alt=""></figure>
     <div class="prose zh">
@@ -110,12 +124,14 @@ sphinx-rtd-theme
 <li>https://www.sphinx-doc.org/</li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2021-01-31-自建kms服务器激活windows/"><span class="mono">← Newer</span>自建KMS服务器激活Windows</a><a class="next" href="/blog/2020-11-03-compress-images-with-tinypng/"><span class="mono">Older →</span>Accelerate Your Website by Minimizing Embedded Images</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2021-01-31-自建kms服务器激活windows/"><span>Newer</span><b>自建KMS服务器激活Windows</b></a><a class="next" href="/blog/2020-11-03-compress-images-with-tinypng/"><span>Older</span><b>Accelerate Your Website by Minimizing Embedded Images</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

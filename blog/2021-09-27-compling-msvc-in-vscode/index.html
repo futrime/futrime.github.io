@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--mauve)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2021.09.27 · English</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2021.09.27, English</p>
       <h1>Compiling C/C++ programs in VSCode with MSVC</h1>
       <p class="lede">Following the official tutorial, then you are to encounter a fatal error...</p>
-      <div class="tags"><span class="chip">Visual Studio Code</span><span class="chip">VSCode</span><span class="chip">MSVC</span><span class="chip">compile</span></div>
+      <div class="tags"><span>Visual Studio Code</span><span>VSCode</span><span>MSVC</span><span>compile</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/f0523cc60a3f.png" alt=""></figure>
     <div class="prose">
@@ -121,12 +135,14 @@
 <p>Then try to press <strong>F5</strong> or <strong>Ctrl + F5</strong>, and you will be in the debugging mode with pleasure. Now you can breathe a sigh of relief and enjoy a cup of coffee.</p>
 <p>What's more, in the official tutorial exists a more recommended method of simple C/C++ code building using GCC via mingw-w64. I've attempted to set it but failed, though. That's another story.</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2021-09-27-visual-studio-code-2019配置msvc编译环境/"><span class="mono">← Newer</span>Visual Studio Code配置MSVC编译环境</a><a class="next" href="/blog/2021-02-11-使用gost自由组建网络/"><span class="mono">Older →</span>使用GOST自由组建网络</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2021-09-27-visual-studio-code-2019配置msvc编译环境/"><span>Newer</span><b>Visual Studio Code配置MSVC编译环境</b></a><a class="next" href="/blog/2021-02-11-使用gost自由组建网络/"><span>Older</span><b>使用GOST自由组建网络</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

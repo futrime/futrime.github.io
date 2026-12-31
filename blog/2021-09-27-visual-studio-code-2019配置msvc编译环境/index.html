@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--gold)">
+  <article class="post wrap" style="--accent:var(--pink)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2021.09.27 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2021.09.27, 中文</p>
       <h1>Visual Studio Code配置MSVC编译环境</h1>
       <p class="lede">事实上，你根据官方文档配置是会失败的</p>
-      <div class="tags"><span class="chip">Visual Studio Code</span><span class="chip">MSVC</span><span class="chip">编译环境</span></div>
+      <div class="tags"><span>Visual Studio Code</span><span>MSVC</span><span>编译环境</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/17f90a6cc400.png" alt=""></figure>
     <div class="prose zh">
@@ -137,12 +151,14 @@
 <p>做完上述配置，就可以开心地编译和调试了。但是这个方法也有一个Bug，那就是按下<strong>F5</strong>或者<strong>Ctrl + F5</strong>的时候就不会自动编译了，只能手动按下<strong>Ctrl + Shift + B</strong>先编译。</p>
 <p>至于你问我为什么不使用<strong>mingw-w64</strong>？这个嘛，遇到了另外的问题，有空再聊聊。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2022-09-12-minecraft基岩版开服简明教程/"><span class="mono">← Newer</span>Minecraft基岩版开服简明教程</a><a class="next" href="/blog/2021-09-27-compling-msvc-in-vscode/"><span class="mono">Older →</span>Compiling C/C++ programs in VSCode with MSVC</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2022-09-12-minecraft基岩版开服简明教程/"><span>Newer</span><b>Minecraft基岩版开服简明教程</b></a><a class="next" href="/blog/2021-09-27-compling-msvc-in-vscode/"><span>Older</span><b>Compiling C/C++ programs in VSCode with MSVC</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

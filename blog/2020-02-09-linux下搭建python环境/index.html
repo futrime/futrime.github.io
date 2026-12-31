@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--gold)">
+  <article class="post wrap" style="--accent:var(--pink)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.02.09 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.02.09, 中文</p>
       <h1>Linux下搭建Python环境</h1>
       <p class="lede">常在Linux下玩，怎能没Python？Python和PyPI已经成为Linux下的一个新的风尚。现在许多热门的领域都逐渐被Python和PyPI所占领。Python凭借着它的极高的开发效率，成功拿下了一个又一个新的领域。而且，Python的存在打破了众多爱好者和传统意义上“服务器”的界限。可以说，在将来的3-4年内，将会是Python的时代。这篇文章我将会讲述一下如何在Linux下搭建Python和PyPI环境。</p>
-      <div class="tags"><span class="chip">Python</span><span class="chip">Linux</span><span class="chip">Python环境</span><span class="chip">PyPI</span><span class="chip">pip</span></div>
+      <div class="tags"><span>Python</span><span>Linux</span><span>Python环境</span><span>PyPI</span><span>pip</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/5378c8eb066d.jpg" alt=""></figure>
     <div class="prose zh">
@@ -92,12 +106,14 @@ index-url = https://mirrors.aliyun.com/pypi/simple
 <li>https://developer.aliyun.com/mirror/</li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-02-10-jupyter-notebook的安装和常见配置/"><span class="mono">← Newer</span>Jupyter Notebook的安装和常见配置</a><a class="next" href="/blog/2020-02-08-linux默认开启数字小键盘/"><span class="mono">Older →</span>Lubuntu默认开启数字小键盘</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-02-10-jupyter-notebook的安装和常见配置/"><span>Newer</span><b>Jupyter Notebook的安装和常见配置</b></a><a class="next" href="/blog/2020-02-08-linux默认开启数字小键盘/"><span>Older</span><b>Lubuntu默认开启数字小键盘</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

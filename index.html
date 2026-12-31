@@ -4,359 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zijian Zhang · 张子健</title>
-<meta name="description" content="Zijian Zhang (张子健) — Ph.D. student at the College of AI, Tsinghua University, and research intern at NVIDIA. Agent flows, agentic coding and LLM reasoning.">
+<meta name="description" content="Zijian Zhang (张子健), Ph.D. student at the College of AI, Tsinghua University, and research intern at NVIDIA. Agent flows, agentic coding and LLM reasoning.">
 <meta property="og:title" content="Zijian Zhang · 张子健">
 <meta property="og:description" content="Ph.D. student at Tsinghua University · Research intern at NVIDIA · Lead of Humanize">
 <meta property="og:url" content="https://zjzh.me/">
 <meta property="og:type" content="profile">
+<meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1d27" media="(prefers-color-scheme:dark)">
 <link rel="canonical" href="https://zjzh.me/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@500;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* Hyacine palette: teal hair, blossom pink, sky, lilac, sun-gold over cloud white */
-  /* Hyacine's hair, sampled from her official splash art: pink roots -> mauve -> teal tips */
-  --hair-pink-lit:#f6c2c1; --hair-pink:#e1a2aa; --hair-mauve:#ce92b3;
-  --teal:#7bb6c5; --teal-lit:#91d1dc; --teal-glow:#9bf4f6; --teal-soft:#dcf1f4;
-  --hair:linear-gradient(180deg,#f6c2c1 0%,#e1a2aa 30%,#ce92b3 52%,#7bb6c5 72%,#91d1dc 88%,#9bf4f6 100%);
-  --hair-x:linear-gradient(90deg,#f6c2c1 0%,#e1a2aa 30%,#ce92b3 52%,#7bb6c5 72%,#91d1dc 88%,#9bf4f6 100%);
-  --sky:#5fb4e0; --sky-soft:#cfe9f6;
-  --pink:#ef8fb3; --pink-soft:#fbe0ea;
-  --lilac:#a493de; --gold:#e6b85c;
-  --ink:#1d2742; --ink-2:#55607a; --rule:#1d2742;
-  --bg:#fbf8f4; --paper:#ffffff;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --sans:"Archivo","Helvetica Neue",Arial,"Noto Sans SC",sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --teal:#91d1dc; --teal-soft:#1d3a40;
-    --sky:#79c3ea; --sky-soft:#1c3346;
-    --pink:#f39fbf; --pink-soft:#3a2333;
-    --lilac:#b3a5ea; --gold:#ecc672;
-    --ink:#eef1f8; --ink-2:#a5adc2; --rule:#eef1f8;
-    --bg:#121726; --paper:#192036;
-  }
-}
-@supports (background:linear-gradient(in oklch,red,blue)){
-  :root{
-    --hair:linear-gradient(180deg in oklch,#f6c2c1 0%,#e1a2aa 30%,#ce92b3 52%,#7bb6c5 72%,#91d1dc 88%,#9bf4f6 100%);
-    --hair-x:linear-gradient(90deg in oklch,#f6c2c1 0%,#e1a2aa 30%,#ce92b3 52%,#7bb6c5 72%,#91d1dc 88%,#9bf4f6 100%);
-  }
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-
-/* ---------- top bar ---------- */
-.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:3px solid var(--rule)}
-.bar nav{display:flex;gap:22px;flex-wrap:wrap}
-.bar nav a{position:relative}
-.bar nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:3px;background:var(--pink);transition:right .25s}
-.bar nav a:hover::after{right:0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
-.logo i{width:14px;height:14px;background:var(--hair);display:inline-block;transform:rotate(45deg)}
-
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;padding:56px 0 48px;position:relative;align-items:center}
-.kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.kicker b{display:inline-block;width:72px;height:8px;background:var(--hair-x)}
-h1{font-weight:900;font-stretch:118%;font-size:clamp(56px,9.4vw,124px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
-h1 .l2{display:block;padding-left:.42em;position:relative}
-h1 .l2::before{content:"";position:absolute;left:0;top:.1em;width:.3em;height:.78em;background:var(--hair)}
-.cn{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(20px,2.4vw,28px);letter-spacing:.3em;margin:22px 0 0;display:flex;align-items:center;gap:14px}
-.cn::after{content:"";flex:0 0 80px;height:2px;background:var(--ink)}
-.lede{max-width:560px;margin-top:26px;font-size:18px;color:var(--ink-2)}
-.lede strong{color:var(--ink);font-weight:700}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.links a{border:2px solid var(--ink);padding:9px 14px 8px;display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:13px;letter-spacing:.04em;transition:transform .15s, box-shadow .15s;background:var(--paper)}
-.links a:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--pink)}
-.links a.primary{background:var(--ink);color:var(--bg)}
-.links a.primary:hover{box-shadow:3px 3px 0 var(--teal)}
-
-.comp{position:relative;width:100%;aspect-ratio:1/1;max-width:440px;justify-self:end}
-.comp svg{width:100%;height:100%;display:block;overflow:visible}
-
-/* ---------- sections ---------- */
-section.block{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:44px 0;border-top:3px solid var(--rule)}
-.label{position:sticky;top:20px;align-self:start}
-.label .num{font-family:var(--mono);font-size:13px;display:inline-block;padding:3px 8px;color:var(--bg);background:var(--ink);margin-bottom:12px}
-.label h2{font-weight:900;font-stretch:112%;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
-.label .tick{display:block;width:56px;height:8px;margin-top:14px}
-
-.about p{font-size:18px;max-width:720px}
-.about p+p{margin-top:14px}
-.about .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.about .tags span{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1.5px solid var(--ink)}
-.about .tags span:nth-child(4n+1){background:var(--teal-soft)}
-.about .tags span:nth-child(4n+2){background:var(--pink-soft)}
-
-ol.rows{list-style:none}
-ol.rows li{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-ol.rows li:last-child{border-bottom:none}
-.when{font-family:var(--mono);font-size:13px;color:var(--ink-2);padding-top:3px}
-.what{font-size:16px}
-.what b{font-weight:800}
-.what .sub{color:var(--ink-2);font-size:15px}
-.what .place{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-left:6px;letter-spacing:.04em}
-.news .what a{border-bottom:2px solid var(--teal)}
-.news .what a:hover{background:var(--teal-soft)}
-
-/* publications */
-.pubs{list-style:none;counter-reset:p}
-.pubs li{position:relative;padding:18px 0 18px 64px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.pubs li:last-child{border-bottom:none}
-.pubs li::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:0;top:16px;font-weight:900;font-stretch:120%;font-size:30px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.pubs .t{font-weight:800;font-size:17px;line-height:1.35}
-.pubs .a{color:var(--ink-2);font-size:14.5px;margin-top:5px}
-.pubs .a u{color:var(--ink);font-weight:700;text-decoration:none;background:linear-gradient(transparent 62%,var(--pink-soft) 62%)}
-.pubs .v{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}
-.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;padding:3px 8px;border:1.5px solid var(--ink)}
-.chip.venue{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.link:hover{background:var(--gold);color:#1d2742;border-color:var(--gold)}
-
-/* projects */
-.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink)}
-.proj a{padding:22px 20px 20px;border-right:2px solid var(--ink);position:relative;background:var(--paper);transition:background .2s}
-.proj a:last-child{border-right:none}
-.proj a::before{content:"";position:absolute;left:0;top:0;height:8px;width:38%;background:var(--c)}
-.proj a:hover{background:color-mix(in srgb,var(--c) 14%,var(--paper))}
-.proj .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
-.proj h3{font-weight:900;font-stretch:112%;font-size:22px;margin-top:8px;text-transform:uppercase;letter-spacing:-.01em}
-.proj p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
-.proj .meta{font-family:var(--mono);font-size:12px;margin-top:14px}
-
-.honors li .what{font-size:15.5px}
-
-footer{border-top:3px solid var(--rule);padding:26px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink-2)}
-footer .stripes{display:flex;height:8px;width:160px}
-footer .stripes i{flex:1}
-
-/* ---------- responsive ---------- */
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:36px}
-  .comp{order:-1;justify-self:end;width:min(240px,60vw);margin:-12px -8px -40px 0}
-  .comp text{display:none}
-  section.block{grid-template-columns:1fr;gap:18px;padding:34px 0}
-  .label{position:static;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .label .num{margin:0}
-  .label .tick{margin:0}
-  .proj{grid-template-columns:1fr}
-  .proj a{border-right:none;border-bottom:2px solid var(--ink)}
-  .proj a:last-child{border-bottom:none}
-}
-@media (max-width:560px){
-  .wrap{padding:0 16px}
-  .bar nav{display:none}
-  ol.rows li{grid-template-columns:1fr;gap:2px}
-  .pubs li{padding-left:46px}
-  .pubs li::before{font-size:24px}
-  .lede{font-size:16.5px}
-  .about p{font-size:16.5px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .comp .spin{transform-origin:300px 300px;animation:sway 9s ease-in-out infinite alternate}
-  @keyframes sway{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
+<script>document.documentElement.classList.add('js');try{sessionStorage.seen?document.documentElement.classList.add('seen'):sessionStorage.seen=1}catch{}</script>
+<script type="module" src="/assets/motion.js"></script>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="bar">
-    <a class="logo" href="#top"><i></i>ZJZH.ME</a>
-    <nav class="mono">
-      <a href="#about">About</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><i></i>ZJZH.ME</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="/blog/">Blog</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <!-- ===================== HERO ===================== -->
-  <div class="hero" id="top">
-    <div>
-      <div class="kicker mono"><b></b>Ph.D. Student · Tsinghua University</div>
-      <h1>Zijian<span class="l2">Zhang</span></h1>
-      <div class="cn">张子健</div>
-      <p class="lede">I build <strong>flows around coding agents</strong>, so that the agents we already have can carry long, hard work to the finish. I lead <strong>Humanize</strong> and am a research intern at <strong>NVIDIA</strong>.</p>
-      <div class="links">
-        <a class="primary" href="mailto:andy.zijian.zhang@outlook.com">✉ Email</a>
-        <a href="https://scholar.google.com/citations?user=TyZxrvsAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a href="https://github.com/futrime" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://humanfia.ai" target="_blank" rel="noopener">Humanfia ↗</a>
-        <a href="/blog/">Blog →</a>
-      </div>
-    </div>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="name">
+    <h1 class="sr" id="name">Zijian Zhang <span lang="zh">张子健</span></h1>
 
-    <!-- Constructivist composition in the Hyacine palette -->
-    <div class="comp" aria-hidden="true">
-      <svg viewBox="0 0 600 600">
-        <g class="spin">
-          <!-- rainbow arc -->
-          <path d="M94 300 a206 206 0 0 1 412 0" fill="none" stroke="var(--teal-lit)" stroke-width="16"/>
-          <path d="M120 300 a180 180 0 0 1 360 0" fill="none" stroke="var(--pink)" stroke-width="16"/>
-          <path d="M146 300 a154 154 0 0 1 308 0" fill="none" stroke="var(--gold)" stroke-width="16"/>
-          <path d="M172 300 a128 128 0 0 1 256 0" fill="none" stroke="var(--sky)" stroke-width="16"/>
-          <path d="M198 300 a102 102 0 0 1 204 0" fill="none" stroke="var(--lilac)" stroke-width="16"/>
+    <!-- Everything sits in one frame tilted by -14°: a sun rising over a beam, a rainbow, a wing, a wedge -->
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 1440 760">
+        <defs><clipPath id="above"><rect x="600" y="-520" width="900" height="440"/></clipPath></defs>
+        <g transform="translate(0 610) rotate(-14)">
+          <g data-depth="5" data-slide="-120"><path class="a-wedge" d="M-400 96H780L-400 390Z" fill="var(--pink)"/></g>
+          <g data-depth="-4" data-slide="60" clip-path="url(#above)">
+            <g class="rainbow"><g class="idle-arc" style="transform-origin:1030px -80px" fill="none" stroke-width="13">
+              <path class="a-arc" style="--i:0;transform-origin:1030px -80px" d="M744 -30A290 290 0 0 1 1130 -352" stroke="var(--pink-lit)"/>
+              <path class="a-arc" style="--i:1;transform-origin:1030px -80px" d="M761 -30A273 273 0 0 1 1160 -320" stroke="var(--pink)"/>
+              <path class="a-arc" style="--i:2;transform-origin:1030px -80px" d="M779 -30A256 256 0 0 1 1090 -329" stroke="var(--gold)"/>
+              <path class="a-arc" style="--i:3;transform-origin:1030px -80px" d="M796 -30A239 239 0 0 1 1140 -292" stroke="var(--sky)"/>
+              <path class="a-arc" style="--i:4;transform-origin:1030px -80px" d="M814 -30A222 222 0 0 1 1105 -289" stroke="var(--lilac)"/>
+            </g></g>
+          </g>
+          <g data-depth="-7" data-slide="40"><circle class="a-sun" cx="1030" cy="-80" r="194" fill="var(--sun)"/></g>
+          <g data-depth="8" data-slide="160">
+            <g transform="translate(1236 -108)"><g class="f" style="--i:0"><path class="a-feather" style="--i:0" d="M0 0H470L446 -26H0Z" fill="var(--teal-lit)"/></g></g>
+            <g transform="translate(1230 -146) rotate(-4)"><g class="f" style="--i:1"><path class="a-feather" style="--i:1" d="M0 0H420L396 -26H0Z" fill="var(--teal)"/></g></g>
+            <g transform="translate(1216 -184) rotate(-8)"><g class="f" style="--i:2"><path class="a-feather" style="--i:2" d="M0 0H350L326 -26H0Z" fill="var(--mauve)"/></g></g>
+            <g transform="translate(1198 -222) rotate(-12)"><g class="f" style="--i:3"><path class="a-feather" style="--i:3" d="M0 0H270L246 -26H0Z" fill="var(--pink)"/></g></g>
+            <g transform="translate(1174 -258) rotate(-16)"><g class="f" style="--i:4"><path class="a-feather" style="--i:4" d="M0 0H180L156 -26H0Z" fill="var(--pink-lit)"/></g></g>
+          </g>
+          <g data-depth="2" data-slide="-40">
+            <rect class="a-beam" x="-600" y="-80" width="2900" height="160" fill="var(--ink)"/>
+            <text class="a-name" style="--i:0" x="66" y="-104" font-size="226" textLength="952" lengthAdjust="spacingAndGlyphs" fill="var(--ink)">ZIJIAN</text>
+            <text class="a-name" style="--i:1" x="66" y="62" font-size="180" textLength="848" lengthAdjust="spacingAndGlyphs" fill="var(--bg)">ZHANG</text>
+            <text class="a-name zh" style="--i:2" x="960" y="26" font-size="74" textLength="249" lengthAdjust="spacingAndGlyphs" fill="var(--bg)">张子健</text>
+          </g>
         </g>
-        <circle cx="300" cy="300" r="80" fill="var(--sky)"/>
-        <rect x="40" y="372" width="520" height="54" fill="var(--ink)" transform="rotate(-28 300 399)"/>
-        <rect x="350" y="70" width="70" height="70" fill="var(--pink)" transform="rotate(14 385 105)"/>
-        <rect x="96" y="470" width="150" height="14" fill="var(--gold)"/>
-        <rect x="96" y="494" width="90" height="14" fill="var(--lilac)"/>
-        <circle cx="480" cy="480" r="22" fill="none" stroke="var(--ink)" stroke-width="5"/>
-        <line x1="60" y1="120" x2="250" y2="120" stroke="var(--ink)" stroke-width="4"/>
-        <text x="60" y="108" font-family="IBM Plex Mono, monospace" font-size="15" fill="var(--ink)" letter-spacing="3">№ 01 — FLOW</text>
       </svg>
     </div>
-  </div>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section class="block about" id="about">
-    <div class="label"><span class="num">01</span><h2>About</h2><span class="tick" style="background:var(--teal)"></span></div>
-    <div>
-      <p>I am a Ph.D. student in Computer Science at the <b>College of AI, Tsinghua University</b>, and a research intern at <b>NVIDIA</b> in Singapore. Before that I received my B.Eng. in Automation from Tsinghua University.</p>
-      <p>My work centres on <b>agent flows</b>: the loops, reviewers and runtimes that organise coding agents for long-horizon tasks, from software engineering and machine-learning engineering to olympiad mathematics and formal proofs. I also work on LLM reasoning and efficient inference, and have long been building open-source developer tools.</p>
-      <div class="tags">
-        <span>Agent flows</span><span>Agentic coding</span><span>LLM reasoning</span><span>Efficient inference</span><span>Open source</span>
+    <div class="wrap intro">
+      <div>
+        <p class="a-text" style="--i:0">I am a Ph.D. student at the <strong>College of AI, Tsinghua University</strong>, and a research intern at <strong>NVIDIA</strong> in Singapore. I lead <a class="ln" href="https://github.com/humanfia/humanize">Humanize</a>, an open-source agent flow system.</p>
+        <p class="a-text" style="--i:1">I build flows around coding agents, so that the agents we already have can carry long, hard work to the finish: software, machine-learning engineering, olympiad mathematics and formal proofs. I also work on LLM reasoning and efficient inference.</p>
+        <ul class="links a-text" style="--i:2">
+          <li><a class="ln" href="mailto:andy.zijian.zhang@outlook.com">Email</a></li>
+          <li><a class="ln" href="https://scholar.google.com/citations?user=TyZxrvsAAAAJ">Google Scholar</a></li>
+          <li><a class="ln" href="https://github.com/futrime">GitHub</a></li>
+          <li><a class="ln" href="https://humanfia.ai">Humanfia</a></li>
+          <li><a class="ln" href="/blog/">Blog</a></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ===================== NEWS ===================== -->
-  <section class="block news" id="news">
-    <div class="label"><span class="num">02</span><h2>News</h2><span class="tick" style="background:var(--pink)"></span></div>
-    <ol class="rows">
-      <li><span class="when">2026.12</span><span class="what">Two papers are out on arXiv: <a href="https://arxiv.org/abs/2612.47497" target="_blank" rel="noopener">Humanize 2</a>, a Python-embedded language and runtime for agent flows, and <a href="https://arxiv.org/abs/2612.45759" target="_blank" rel="noopener">Seele</a>, a cluster-scale build system for Lean 4.</span></li>
-      <li><span class="when">2026.10</span><span class="what">Four papers on Humanize and its flows are out on arXiv: <a href="https://arxiv.org/abs/2610.08900" target="_blank" rel="noopener">agentic coding</a>, <a href="https://arxiv.org/abs/2610.13494" target="_blank" rel="noopener">MLE agents</a>, <a href="https://arxiv.org/abs/2610.13632" target="_blank" rel="noopener">olympiad agents</a> and a <a href="https://arxiv.org/abs/2610.13897" target="_blank" rel="noopener">Lean formalization of geometrization</a>.</span></li>
-      <li><span class="when">2026.10</span><span class="what">Wrote <a href="https://humanfia.ai/blog/2026-10-14-flow-science" target="_blank" rel="noopener">Flow Science: A New Dimension of Scaling Agents</a>.</span></li>
-      <li><span class="when">2026.08</span><span class="what"><a href="https://arxiv.org/abs/2608.24658" target="_blank" rel="noopener">Parason</a> is out on arXiv.</span></li>
-      <li><span class="when">2026.07</span><span class="what">Released <a href="https://github.com/humanfia/humanize" target="_blank" rel="noopener">Humanize</a>, an open-source agent flow system.</span></li>
-      <li><span class="when">2026.06</span><span class="what">Joined NVIDIA Singapore as a research intern.</span></li>
-    </ol>
-  </section>
-
-  <!-- ===================== PUBLICATIONS ===================== -->
-  <section class="block" id="publications">
-    <div class="label"><span class="num">03</span><h2>Publi&shy;cations</h2><span class="tick" style="background:var(--gold)"></span></div>
-    <ol class="pubs">
-      <li>
-        <div class="t">Humanize 2: Flows as Programs for Large-Scale Agentic Work</div>
-        <div class="a"><u>Zijian Zhang</u>, Sihao Liu, Changye Li, Dongyun Zou, Zhengyang Zhang, Ruyi Xu, Xingyang Li, Song Bian, Song Han, Ligeng Zhu</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2612.47497" target="_blank" rel="noopener">Paper</a><a class="chip link" href="https://github.com/humanfia/humanize" target="_blank" rel="noopener">Code</a></div>
-      </li>
-      <li>
-        <div class="t">Seele: Towards Efficient and Scalable Lean Formalization</div>
-        <div class="a"><u>Zijian Zhang</u>, Changye Li, Ziyang Qin, Sihao Liu, Song Han, Ligeng Zhu</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2612.45759" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-      <li>
-        <div class="t">Humanize: Judgement Engineering for Agentic Coding</div>
-        <div class="a">Sihao Liu, Ligeng Zhu, <u>Zijian Zhang</u>, Dongyun Zou, Zhengyang Zhang, Changye Li, Song Bian, Song Han, Tony Nowatzki</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2610.08900" target="_blank" rel="noopener">Paper</a><a class="chip link" href="https://github.com/humanfia/humanize" target="_blank" rel="noopener">Code</a></div>
-      </li>
-      <li>
-        <div class="t">Humanize MLE Agents: Multi-Agent Session Alternation Beyond Single-Agent Limits</div>
-        <div class="a">Changye Li, <u>Zijian Zhang</u>, Muheng Li, Yiduo Pang, Tingjun Wu, Menghan Li, Yitong Liu, Hongkai Guo, Mengchi Chen, Chenyu He, Kaisheng Ma, Wei Xu, Song Han, Sihao Liu, Ligeng Zhu</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2610.13494" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-      <li>
-        <div class="t">Humanize Olympiad Agents: A Multi-Session Workflow for Olympiad Problem Solving with Solve, Review, Wiki, Verify</div>
-        <div class="a">Zhengyang Zhang, Jing Xiong, Hongzhou Lin, Jui-Hui Chung, <u>Zijian Zhang</u>, Song Han, Sihao Liu, Ligeng Zhu</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2610.13632" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-      <li>
-        <div class="t">A Lean Formalization of the Hamilton–Perelman Proof of Thurston's Geometrization Conjecture</div>
-        <div class="a">Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang, Hongzhou Lin, <u>Zijian Zhang</u>, Ligeng Zhu, Peng Lu, Bennett Chow</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2610.13897" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-      <li>
-        <div class="t">Parason: Revealing Subtask and Trial Parallelism in LLM Reasoning</div>
-        <div class="a">Zhengyang Zhang, <u>Zijian Zhang</u>, Jiaxuan Gao, Shusheng Xu, Yi Wu, Song Han, Ligeng Zhu</div>
-        <div class="v"><span class="chip venue">arXiv 2026</span><a class="chip link" href="https://arxiv.org/abs/2608.24658" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-      <li>
-        <div class="t">Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your Microservices in Zero Code</div>
-        <div class="a">Junxian Shen, Han Zhang, Yang Xiang, Xingang Shi, Xinrui Li, Yunxi Shen, <u>Zijian Zhang</u>, Yongxiang Wu, Xia Yin, Jilong Wang, Mingwei Xu, Yahui Li, Jiping Yin, Jianchang Song, Zhuofeng Li, Runjie Nie</div>
-        <div class="v"><span class="chip venue">ACM SIGCOMM 2023</span><a class="chip link" href="https://dl.acm.org/doi/10.1145/3603269.3604823" target="_blank" rel="noopener">Paper</a></div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===================== PROJECTS ===================== -->
-  <section class="block" id="projects">
-    <div class="label"><span class="num">04</span><h2>Projects</h2><span class="tick" style="background:var(--lilac)"></span></div>
-    <div class="proj">
-      <a href="https://github.com/humanfia/humanize" target="_blank" rel="noopener" style="--c:var(--teal)">
-        <div class="role">Project lead</div>
-        <h3>Humanize</h3>
-        <p>The agent flow system that runs Claude Code, Codex and other coding agents in loops until the task is done.</p>
-        <div class="meta">humanfia/humanize ↗</div>
-      </a>
-      <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" style="--c:var(--pink)">
-        <div class="role">Contributor</div>
-        <h3>SGLang</h3>
-        <p>Model support for VILA, NVILA, Jet-Nemotron and JetVLM in the SGLang serving engine.</p>
-        <div class="meta">sgl-project/sglang ↗</div>
-      </a>
-      <a href="https://github.com/LiteLDev" target="_blank" rel="noopener" style="--c:var(--gold)">
-        <div class="role">Core developer</div>
-        <h3>LeviMC</h3>
-        <p>LeviLamina, the mod loader for Minecraft Bedrock Edition, and lip, its package installer, which I founded.</p>
-        <div class="meta">LiteLDev ↗</div>
-      </a>
+  <section class="block" id="news" aria-labelledby="h-news">
+    <div class="wrap">
+      <div class="head"><h2 id="h-news" data-rv="x">News</h2><i data-rv="bar"></i></div>
+      <ol class="news">
+        <li data-rv><time datetime="2026-12"><b>12</b>2026</time><p>Two papers are out on arXiv: <a class="ln" href="https://arxiv.org/abs/2612.47497">Humanize 2</a>, a Python-embedded language and runtime for agent flows, and <a class="ln" href="https://arxiv.org/abs/2612.45759">Seele</a>, a cluster-scale build system for Lean 4.</p></li>
+        <li data-rv><time datetime="2026-10"><b>10</b>2026</time><p>Four papers on Humanize and its flows are out on arXiv: <a class="ln" href="https://arxiv.org/abs/2610.08900">agentic coding</a>, <a class="ln" href="https://arxiv.org/abs/2610.13494">MLE agents</a>, <a class="ln" href="https://arxiv.org/abs/2610.13632">olympiad agents</a> and a <a class="ln" href="https://arxiv.org/abs/2610.13897">Lean formalization of geometrization</a>.</p></li>
+        <li data-rv><time datetime="2026-10"><b>10</b>2026</time><p>Wrote <a class="ln" href="https://humanfia.ai/blog/2026-10-14-flow-science">Flow Science: A New Dimension of Scaling Agents</a>.</p></li>
+        <li data-rv><time datetime="2026-08"><b>08</b>2026</time><p><a class="ln" href="https://arxiv.org/abs/2608.24658">Parason</a> is out on arXiv.</p></li>
+        <li data-rv><time datetime="2026-07"><b>07</b>2026</time><p>Released <a class="ln" href="https://github.com/humanfia/humanize">Humanize</a>, an open-source agent flow system.</p></li>
+        <li data-rv><time datetime="2026-06"><b>06</b>2026</time><p>Joined NVIDIA Singapore as a research intern.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ===================== EXPERIENCE ===================== -->
-  <section class="block" id="experience">
-    <div class="label"><span class="num">05</span><h2>Experience</h2><span class="tick" style="background:var(--sky)"></span></div>
-    <ol class="rows">
-      <li><span class="when">2026.06 – now</span><span class="what"><b>NVIDIA</b> · Research Intern<span class="place">Singapore</span></span></li>
-      <li><span class="when">2025.02 – 06</span><span class="what"><b>NVIDIA</b> · Research Intern<span class="place">Beijing</span></span></li>
-      <li><span class="when">2024.08 – 25.01</span><span class="what"><b>Siemens</b> · Associate Engineer<span class="place">Beijing</span></span></li>
-      <li><span class="when">2024.06 – 10</span><span class="what"><b>USC Learning and Interactive Robot Autonomy Lab</b> · Research Intern<div class="sub">with Prof. Erdem Bıyık</div></span></li>
-      <li><span class="when">2023.06 – 24.06</span><span class="what"><b>Department of Electronic Engineering, Tsinghua University</b> · Research Assistant<div class="sub">with Prof. Jifeng Dai</div></span></li>
-      <li><span class="when">2022.10 – 23.09</span><span class="what"><b>Yunshan Networks</b> · Cloud Native Research Intern<span class="place">Beijing</span></span></li>
-      <li><span class="when">2022.03 – 23.06</span><span class="what"><b>Department of Computer Science and Technology, Tsinghua University</b> · Research Assistant<div class="sub">with Prof. Jianmin Li</div></span></li>
-    </ol>
+  <section class="block" id="publications" aria-labelledby="h-pubs">
+    <div class="wrap">
+      <div class="head"><h2 id="h-pubs" data-rv="x">Selected publications</h2><i data-rv="bar"></i></div>
+      <ol class="pubs">
+        <li data-rv>
+          <span class="no" aria-hidden="true">1</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2612.47497">Humanize 2: Flows as Programs for Large-Scale Agentic Work</a></h3>
+            <p class="by"><strong>Zijian Zhang</strong>, Sihao Liu, Changye Li, Dongyun Zou, Zhengyang Zhang, Ruyi Xu, Xingyang Li, Song Bian, Song Han, Ligeng Zhu</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2612.47497" aria-label="Paper: Humanize 2: Flows as Programs for Large-Scale Agentic Work">Paper</a><a class="ln" href="https://github.com/humanfia/humanize" aria-label="Code: Humanize 2: Flows as Programs for Large-Scale Agentic Work">Code</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">2</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2612.45759">Seele: Towards Efficient and Scalable Lean Formalization</a></h3>
+            <p class="by"><strong>Zijian Zhang</strong>, Changye Li, Ziyang Qin, Sihao Liu, Song Han, Ligeng Zhu</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2612.45759" aria-label="Paper: Seele: Towards Efficient and Scalable Lean Formalization">Paper</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">3</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.08900">Humanize: Judgement Engineering for Agentic Coding</a></h3>
+            <p class="by">Sihao Liu, Ligeng Zhu, <strong>Zijian Zhang</strong>, Dongyun Zou, Zhengyang Zhang, Changye Li, Song Bian, Song Han, Tony Nowatzki</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2610.08900" aria-label="Paper: Humanize: Judgement Engineering for Agentic Coding">Paper</a><a class="ln" href="https://github.com/humanfia/humanize" aria-label="Code: Humanize: Judgement Engineering for Agentic Coding">Code</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">4</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.13494">Humanize MLE Agents: Multi-Agent Session Alternation Beyond Single-Agent Limits</a></h3>
+            <p class="by">Changye Li, <strong>Zijian Zhang</strong>, Muheng Li, Yiduo Pang, Tingjun Wu, Menghan Li, Yitong Liu, Hongkai Guo, Mengchi Chen, Chenyu He, Kaisheng Ma, Wei Xu, Song Han, Sihao Liu, Ligeng Zhu</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2610.13494" aria-label="Paper: Humanize MLE Agents: Multi-Agent Session Alternation Beyond Single-Agent Limits">Paper</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">5</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.13632">Humanize Olympiad Agents: A Multi-Session Workflow for Olympiad Problem Solving with Solve, Review, Wiki, Verify</a></h3>
+            <p class="by">Zhengyang Zhang, Jing Xiong, Hongzhou Lin, Jui-Hui Chung, <strong>Zijian Zhang</strong>, Song Han, Sihao Liu, Ligeng Zhu</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2610.13632" aria-label="Paper: Humanize Olympiad Agents: A Multi-Session Workflow for Olympiad Problem Solving with Solve, Review, Wiki, Verify">Paper</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">6</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.13897">A Lean Formalization of the Hamilton–Perelman Proof of Thurston's Geometrization Conjecture</a></h3>
+            <p class="by">Yuan Liao, Ziyang Qin, Jui-Hui Chung, Ayush Khaitan, Zhengyang Zhang, Hongzhou Lin, <strong>Zijian Zhang</strong>, Ligeng Zhu, Peng Lu, Bennett Chow</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2610.13897" aria-label="Paper: A Lean Formalization of the Hamilton–Perelman Proof of Thurston's Geometrization Conjecture">Paper</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">7</span>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2608.24658">Parason: Revealing Subtask and Trial Parallelism in LLM Reasoning</a></h3>
+            <p class="by">Zhengyang Zhang, <strong>Zijian Zhang</strong>, Jiaxuan Gao, Shusheng Xu, Yi Wu, Song Han, Ligeng Zhu</p>
+            <p class="at"><span class="narrow">arXiv 2026</span><a class="ln" href="https://arxiv.org/abs/2608.24658" aria-label="Paper: Parason: Revealing Subtask and Trial Parallelism in LLM Reasoning">Paper</a></p>
+          </div>
+        </li>
+        <li data-rv>
+          <span class="no" aria-hidden="true">8</span>
+          <div>
+            <h3><a href="https://dl.acm.org/doi/10.1145/3603269.3604823">Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your Microservices in Zero Code</a></h3>
+            <p class="by">Junxian Shen, Han Zhang, Yang Xiang, Xingang Shi, Xinrui Li, Yunxi Shen, <strong>Zijian Zhang</strong>, Yongxiang Wu, Xia Yin, Jilong Wang, Mingwei Xu, Yahui Li, Jiping Yin, Jianchang Song, Zhuofeng Li, Runjie Nie</p>
+            <p class="at"><span class="narrow">ACM SIGCOMM 2023</span><a class="ln" href="https://dl.acm.org/doi/10.1145/3603269.3604823" aria-label="Paper: Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your Microservices in Zero Code">Paper</a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <!-- ===================== EDUCATION ===================== -->
-  <section class="block" id="education">
-    <div class="label"><span class="num">06</span><h2>Education</h2><span class="tick" style="background:var(--teal)"></span></div>
-    <ol class="rows">
-      <li><span class="when">2025 – now</span><span class="what"><b>Tsinghua University</b> · Ph.D. in Computer Science<div class="sub">College of AI</div></span></li>
-      <li><span class="when">2021 – 2025</span><span class="what"><b>Tsinghua University</b> · B.Eng. in Automation<div class="sub">Department of Automation</div></span></li>
-    </ol>
+  <section class="block band" id="projects" aria-labelledby="h-proj">
+    <div class="wrap">
+      <div class="head"><h2 id="h-proj" data-rv="x">Projects</h2><i data-rv="bar"></i></div>
+      <div class="tiles">
+        <a class="tile wipe big" href="https://github.com/humanfia/humanize" style="--wipe:#24495a" data-rv>
+          <svg viewBox="0 0 400 220" aria-hidden="true"><g transform="rotate(-14 200 110)">
+            <g class="turn" fill="none" stroke-width="20"><path d="M290 110A90 90 0 1 1 245 32" stroke="#91d1dc"/><path d="M258 110A58 58 0 1 0 229 160" stroke="#e1a2aa"/></g>
+            <rect class="glide" x="60" y="101" width="330" height="18" fill="#fbf8f4"/><circle cx="200" cy="110" r="22" fill="#e6b85c"/></g></svg>
+          <span class="role">Project lead</span>
+          <h3>Humanize</h3>
+          <p>The agent flow system that runs Claude Code, Codex and other coding agents in loops until the task is done.</p>
+          <span class="meta">humanfia/humanize<span>566 stars</span></span>
+        </a>
+        <article class="tile eco" data-rv>
+          <svg viewBox="0 0 120 90" aria-hidden="true"><g class="stack"><path d="M8 84L108 59V69L8 94Z" fill="var(--pink)"/><path d="M8 62L108 37V47L8 72Z" fill="var(--teal)"/><path d="M8 40L108 15V25L8 50Z" fill="var(--ink)"/></g></svg>
+          <h3><a href="https://github.com/LiteLDev">LeviLamina ecosystem</a></h3>
+          <p>LeviLamina is the modding system for Minecraft: Bedrock Edition. I build the parts around it that players, server owners and mod developers rely on.</p>
+          <ul>
+            <li><a class="wipe" href="https://github.com/LiteLDev/lip" style="--wipe:var(--teal-soft)">
+              <h4>lip</h4><span class="narrow">74 stars</span>
+              <p>Sets up and runs a LeviLamina server, and installs and updates its mods.</p><span class="role">Creator and lead developer</span></a></li>
+            <li><a class="wipe" href="https://github.com/LiteLDev/LeviLauncher" style="--wipe:var(--pink-soft)">
+              <h4>LeviLauncher</h4><span class="narrow">573 stars</span>
+              <p>The launcher for Minecraft: Bedrock Edition on Windows and macOS.</p><span class="role">Core developer</span></a></li>
+            <li><a class="wipe" href="https://github.com/LiteLDev/BeDD" style="--wipe:var(--teal-soft)">
+              <h4>Be.D.D.</h4><span class="narrow">5 stars</span>
+              <p>End-to-end tests for client mods: scripts and agents drive several games at once, in the background.</p><span class="role">Lead developer</span></a></li>
+            <li><a class="wipe" href="https://github.com/LiteLDev/bedboo" style="--wipe:var(--pink-soft)">
+              <h4>bedboo</h4><span class="narrow">7 stars</span>
+              <p>A Bedrock Edition bot library with a mineflayer-compatible API.</p><span class="role">Lead developer</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <!-- ===================== TEACHING & HONORS ===================== -->
-  <section class="block honors" id="honors">
-    <div class="label"><span class="num">07</span><h2>Teaching &amp; Honors</h2><span class="tick" style="background:var(--gold)"></span></div>
-    <ol class="rows">
-      <li><span class="when">2025 – now</span><span class="what">Teaching Assistant, Institute for Interdisciplinary Information Sciences, Tsinghua University</span></li>
-      <li><span class="when">2023 – now</span><span class="what">Teaching Assistant, <i>Projects Design – Humanoid Soccer Robot</i>, Department of Mechanical Engineering, Tsinghua University</span></li>
-      <li><span class="when">2024</span><span class="what">Comprehensive Excellence Scholarship; Friends of Tsinghua – Ningbo Future Star Scholarship, Tsinghua University</span></li>
-      <li><span class="when">2022, 2023</span><span class="what">Scholarship for Excellence in Science, Technology and Innovation, Tsinghua University</span></li>
-      <li><span class="when">2023</span><span class="what">Second Prize, China Undergraduate Mathematical Contest in Modeling</span></li>
-      <li><span class="when">2023</span><span class="what">First Place, Tsinghua University Cyberdog Design Competition</span></li>
-    </ol>
+  <section class="block" id="experience" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="head"><h2 id="h-exp" data-rv="x">Experience</h2><i data-rv="bar"></i></div>
+      <ol class="axis">
+        <li data-rv><span class="when">2026.06 – now</span><p><b>NVIDIA</b>Research Intern, Singapore</p></li>
+        <li data-rv><span class="when">2025.02 – 2025.06</span><p><b>NVIDIA</b>Research Intern, Beijing</p></li>
+        <li data-rv><span class="when">2024.08 – 2025.01</span><p><b>Siemens</b>Associate Engineer, Beijing</p></li>
+        <li data-rv><span class="when">2024.06 – 2024.10</span><p><b>USC Learning and Interactive Robot Autonomy Lab</b>Research Intern with Prof. Erdem Bıyık</p></li>
+        <li data-rv><span class="when">2022.10 – 2023.09</span><p><b>Yunshan Networks</b>Cloud Native Research Intern, Beijing</p></li>
+      </ol>
+      <h2 class="sub" id="education" data-rv="x">Education</h2>
+      <ol class="axis edu">
+        <li data-rv><span class="when">2025 – now</span><p><b>Tsinghua University</b>Ph.D. in Computer Science, College of AI</p></li>
+        <li data-rv><span class="when">2021 – 2025</span><p><b>Tsinghua University</b>B.Eng. in Automation, Department of Automation</p></li>
+      </ol>
+    </div>
   </section>
+</main>
 
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · zjzh.me</span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>Last updated <time datetime="2026-12-31">Dec 31, 2026</time></p>
+    <nav aria-label="Footer"><a class="ln" href="mailto:andy.zijian.zhang@outlook.com">Email</a><a class="ln" href="/blog/">Blog</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

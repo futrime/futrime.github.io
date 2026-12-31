@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--teal)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.02.07 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.02.07, 中文</p>
       <h1>Linux桌面系统显示屏分辨率/刷新率的简单设置</h1>
       <p class="lede">在Linux的桌面系统中，有时候我们会遇到系统不能正确识别显示器导致分辨率和刷新率异常，本篇博客我将简要介绍Linux下设置显示器分辨率和刷新率的方法。</p>
-      <div class="tags"><span class="chip">Linux</span><span class="chip">桌面</span><span class="chip">显示屏</span><span class="chip">分辨率</span><span class="chip">刷新率</span></div>
+      <div class="tags"><span>Linux</span><span>桌面</span><span>显示屏</span><span>分辨率</span><span>刷新率</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/d455799e60cd.jpg" alt=""></figure>
     <div class="prose zh">
@@ -102,12 +116,14 @@ xrandr<span class="w"> </span>--output<span class="w"> </span>&lt;显示器代�
 <p>以后每次开机登录后直接运行这个 <code>.sh</code> 文件就可以了。</p>
 <p>注意！一定要确保这个模式在你的当前显示器上可用后再进行这些操作（否则就只能重启了）。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-02-08-linux默认开启数字小键盘/"><span class="mono">← Newer</span>Lubuntu默认开启数字小键盘</a><a class="next" href="/blog/2020-02-01-电脑都坏了/"><span class="mono">Older →</span>电脑都坏了</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-02-08-linux默认开启数字小键盘/"><span>Newer</span><b>Lubuntu默认开启数字小键盘</b></a><a class="next" href="/blog/2020-02-01-电脑都坏了/"><span>Older</span><b>电脑都坏了</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

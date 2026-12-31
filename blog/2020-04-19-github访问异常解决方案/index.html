@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--mauve)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.04.19 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.04.19, 中文</p>
       <h1>Github访问异常解决方案</h1>
       <p class="lede">近日，Github的内容源站服务器访问突然变慢，甚至部分内容无法正常显示。这篇文章中我将会介绍一个简单的解决方案。</p>
-      <div class="tags"><span class="chip">tcpdump</span><span class="chip">Github</span><span class="chip">访问异常</span><span class="chip">代理</span><span class="chip">反向代理</span><span class="chip">Github源站</span><span class="chip">宝塔</span><span class="chip">AppNode</span><span class="chip">hosts</span><span class="chip">拦截</span><span class="chip">traceroute</span><span class="chip">RESET</span></div>
+      <div class="tags"><span>tcpdump</span><span>Github</span><span>访问异常</span><span>代理</span><span>反向代理</span><span>Github源站</span><span>宝塔</span><span>AppNode</span><span>hosts</span><span>拦截</span><span>traceroute</span><span>RESET</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     
     <div class="prose zh">
@@ -128,12 +142,14 @@ traceroute to github.com (52.74.223.119), 30 hops max, 60 byte packets
 </li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-04-26-从火狐浏览器开始谈谈各类软件的中国版/"><span class="mono">← Newer</span>从火狐浏览器开始谈谈各类软件的中国版</a><a class="next" href="/blog/2020-04-12-linux下持久化设置显示屏分辨率-刷新率/"><span class="mono">Older →</span>Linux下持久化设置显示屏分辨率/刷新率</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-04-26-从火狐浏览器开始谈谈各类软件的中国版/"><span>Newer</span><b>从火狐浏览器开始谈谈各类软件的中国版</b></a><a class="next" href="/blog/2020-04-12-linux下持久化设置显示屏分辨率-刷新率/"><span>Older</span><b>Linux下持久化设置显示屏分辨率/刷新率</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

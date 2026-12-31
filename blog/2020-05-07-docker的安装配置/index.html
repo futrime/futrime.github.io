@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--sky)">
+  <article class="post wrap" style="--accent:var(--mauve)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.05.07 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.05.07, 中文</p>
       <h1>Docker的安装配置</h1>
       <p class="lede">作为容器虚拟化技术的翘楚，Docker颇受各行各业的人士喜爱。一方面它可以省去各个环境之间互相污染的麻烦，又可以得到比虚拟机高得多的效率，两全其美。在这篇博客中我将简单介绍Docker的安装配置、基本使用方法以及当Docker容器很多的时候非常重要的一步：资源分配。</p>
-      <div class="tags"><span class="chip">Docker</span><span class="chip">安装</span></div>
+      <div class="tags"><span>Docker</span><span>安装</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/b3855c6bdc51.png" alt=""></figure>
     <div class="prose zh">
@@ -177,12 +191,14 @@ sudo apt-get install docker-ce -y
 </li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-05-08-发现网易版我的世界的一个奇怪的bug/"><span class="mono">← Newer</span>发现网易版我的世界的一个奇怪的Bug</a><a class="next" href="/blog/2020-05-06-聊聊国际化和本地化/"><span class="mono">Older →</span>聊聊国际化和本地化</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-05-08-发现网易版我的世界的一个奇怪的bug/"><span>Newer</span><b>发现网易版我的世界的一个奇怪的Bug</b></a><a class="next" href="/blog/2020-05-06-聊聊国际化和本地化/"><span>Older</span><b>聊聊国际化和本地化</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

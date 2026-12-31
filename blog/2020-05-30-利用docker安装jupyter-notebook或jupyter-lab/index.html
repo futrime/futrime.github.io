@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.05.30 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.05.30, 中文</p>
       <h1>利用Docker安装Jupyter notebook/Jupyter Lab</h1>
       <p class="lede">利用Docker安装Jupyter Notebook/Jupyter Lab可以有效地避免环境冲突和提高安全性。在这篇文章中我就简单介绍如何使用Docker安装Jupyter Notebook/Jupyter Lab并配置sudo权限。</p>
       <div class="tags"></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/47ff866d7fe1.png" alt=""></figure>
     <div class="prose zh">
@@ -87,12 +101,14 @@
 </li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-05-31-在vps上搭建minecraft基岩版服务器/"><span class="mono">← Newer</span>在VPS上搭建Minecraft基岩版服务器</a><a class="next" href="/blog/2020-05-24-jupyter-notebook的中文化配置/"><span class="mono">Older →</span>Jupyter Notebook的中文化配置</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-05-31-在vps上搭建minecraft基岩版服务器/"><span>Newer</span><b>在VPS上搭建Minecraft基岩版服务器</b></a><a class="next" href="/blog/2020-05-24-jupyter-notebook的中文化配置/"><span>Older</span><b>Jupyter Notebook的中文化配置</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

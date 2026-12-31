@@ -1,0 +1,107 @@
+/* ---------- hero ---------- */
+.stage .zh{font-family:"Noto Sans SC",sans-serif;letter-spacing:.12em}
+.hero{overflow:clip}
+/* the beam rises to the right, so the text tucks in under it */
+.intro{position:relative;margin-top:max(-15vw,-250px)}
+.intro>div{margin-left:auto;width:min(590px,50%)}
+.intro p+p{margin-top:14px}
+.intro strong{font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px;font-weight:700}
+
+/* ---------- sections ---------- */
+.block{padding-top:112px}
+.head{display:flex;align-items:center;gap:28px;margin-bottom:44px}
+.head i{flex:1;height:12px;background:var(--ink);clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
+h2{font-weight:900;font-stretch:122%;font-size:clamp(32px,4.8vw,60px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.head h2{max-width:70%}
+
+.news{border-left:6px solid var(--ink);margin-left:6px}
+.news li{position:relative;display:grid;grid-template-columns:150px 1fr;align-items:baseline;padding:14px 0 14px 36px}
+.news li::before{content:"";position:absolute;left:-14px;top:36px;width:22px;height:10px;background:var(--teal);transform:rotate(var(--tilt))}
+.news li:first-child::before{background:var(--gold)}
+.news time{color:var(--ink-2);font-stretch:75%;font-weight:600}
+.news time b{font-size:44px;line-height:1;font-weight:900;font-stretch:62%;color:var(--ink);margin-right:8px;font-variant-numeric:tabular-nums}
+.news p{font-size:19px;max-width:44em}
+
+.pubs li{display:grid;grid-template-columns:150px 1fr;padding:26px 0;border-top:1px solid var(--hair-line)}
+.pubs li:first-child{border-top:0;padding-top:0}
+.pubs .no{font-weight:900;font-stretch:125%;font-size:88px;line-height:.8;letter-spacing:-.05em;color:var(--teal);transition:transform .5s var(--out),color .3s}
+.pubs li:hover .no,.pubs li:focus-within .no{transform:translate(12px,-3px);color:var(--mauve)}
+.pubs h3{font-size:21px;line-height:1.3;font-weight:800;text-wrap:balance}
+.pubs .by{color:var(--ink-2);font-size:15.5px;margin-top:8px;max-width:52em}
+.pubs .by strong{color:var(--ink);background:linear-gradient(transparent 60%,var(--pink-soft) 60%)}
+.pubs .at{display:flex;gap:18px;margin-top:10px;font-weight:700;font-size:16px}
+
+.band{background:var(--band);margin-top:calc(112px + 8vw);padding:72px 0 112px;position:relative}
+.band::before{content:"";position:absolute;right:0;bottom:100%;width:48vw;height:12vw;margin-bottom:-1px;background:var(--band);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.tiles{display:grid;grid-template-columns:6fr 6fr;gap:20px}
+.tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:28px;background:var(--paper);color:var(--ink)}
+.wipe{position:relative;isolation:isolate;overflow:hidden}
+.wipe::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wipe);clip-path:polygon(0 0,0 0,-25% 100%,-25% 100%);transition:clip-path .6s var(--out)}
+.wipe:hover::before,.wipe:focus-visible::before{clip-path:polygon(0 0,125% 0,100% 100%,-25% 100%)}
+.tile h3{font-weight:900;font-stretch:120%;font-size:34px;line-height:1.1;letter-spacing:-.03em;margin-top:4px}
+.role{font-weight:600;font-stretch:80%}
+.tile p{margin-top:10px;max-width:34em}
+.tile .meta{display:flex;justify-content:space-between;gap:16px;margin-top:auto;padding-top:22px;font-weight:600;font-stretch:80%}
+.tile>svg{position:absolute;right:24px;top:24px;width:88px;overflow:visible}
+.band :focus-visible{outline-color:var(--ink)}
+.tile .stack path{transition:transform .5s var(--out)}
+.eco:is(:hover,:focus-within) .stack path:first-child{transform:translateY(4px)}
+.eco:is(:hover,:focus-within) .stack path:last-child{transform:translateY(-6px)}
+.big{background:var(--deep);color:var(--on-deep);padding:36px;min-height:560px}
+.big>svg{position:static;width:min(100%,460px);margin:auto}
+.big h3{font-size:clamp(40px,5.6vw,72px)}
+.big p{font-size:19px}
+.big .turn{transform-origin:200px 110px;transition:transform 1.2s var(--out)}
+.big .glide{transition:transform .9s var(--out)}
+.big:is(:hover,:focus-visible) .turn{transform:rotate(60deg)}
+.big:is(:hover,:focus-visible) .glide{transform:translateX(-50px)}
+
+.eco{padding-bottom:0}
+.eco h3{max-width:9em}
+.eco ul{margin:22px -28px 0}
+.eco li a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:14px 28px 15px;border-top:1px solid var(--hair-line)}
+.eco li a:focus-visible{outline-offset:-4px}
+.eco h4{font-weight:900;font-stretch:115%;font-size:21px;line-height:1.3}
+.eco li p{grid-column:1/-1;margin:0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.eco li .role{font-size:15px}
+
+.axis li{position:relative;display:grid;grid-template-columns:210px 1fr;gap:0 48px;padding:16px 0}
+.axis li::before{content:"";position:absolute;left:210px;top:0;bottom:0;width:6px;background:var(--ink)}
+.axis li::after{content:"";position:absolute;left:200px;top:25px;width:26px;height:12px;background:var(--teal);transform:rotate(var(--tilt))}
+.axis.edu li::after{background:var(--pink)}
+.axis .when{font-weight:600;font-stretch:78%;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.axis p{color:var(--ink-2)}
+.axis b{display:block;color:var(--ink);font-size:21px;line-height:1.3;font-weight:800}
+.sub{font-size:clamp(26px,3.2vw,38px);margin:52px 0 20px 258px}
+
+@media (max-width:1000px){
+  .intro{margin-top:0}
+  .intro>div{width:min(640px,100%);margin-left:0;padding-top:12vw}
+  .tiles{grid-template-columns:1fr}
+  .big{min-height:0}
+  .big>svg{margin:0 0 28px}
+}
+@media (max-width:760px){
+  .block{padding-top:80px}
+  .head{margin-bottom:28px;gap:16px}
+  .head h2{max-width:80%}
+  .news li{grid-template-columns:1fr;padding:10px 0 10px 24px}
+  .news li::before{top:28px}
+  .news time b{font-size:34px}
+  .news p{font-size:17px}
+  .pubs li{grid-template-columns:48px 1fr;padding:22px 0}
+  .pubs .no{font-size:42px;line-height:.9}
+  .pubs h3{font-size:18px}
+  .band{padding:48px 0 80px}
+  .tile,.big{padding:22px}
+  .eco{padding-bottom:0}
+  .eco h3{font-size:27px}
+  .eco>svg{width:52px;right:20px}
+  .eco ul{margin-inline:-22px}
+  .eco li a{padding-inline:22px}
+  .axis li{grid-template-columns:1fr;padding:12px 0 12px 32px}
+  .axis li::before{left:0}
+  .axis li::after{left:-6px;top:20px;width:20px;height:10px}
+  .sub{margin:36px 0 14px 32px}
+}

@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--pink)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2019.08.30 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2019.08.30, 中文</p>
       <h1>从Windows 7到Windows 10</h1>
       <p class="lede">近日微软发布声明，Windows 7的支持将在2020年1月14日结束，届时将停止一切安全更新和质量更新。这意味着如果爆发全球性的病毒，微软将没有义务为Windows 7用户提供防护，Windows 7的安全性将会不被保证。现在已经是2019年下旬了，对于Windows 7用户来说，将自己的设备升级到Windows 10迫在眉睫。</p>
-      <div class="tags"><span class="chip">Windows 7</span><span class="chip">Windows 10</span><span class="chip">系统升级</span></div>
+      <div class="tags"><span>Windows 7</span><span>Windows 10</span><span>系统升级</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/1861c0fa4853.png" alt=""></figure>
     <div class="prose zh">
@@ -41,12 +55,14 @@
 <p>大概等待5-30分钟（视配置而定）系统即可安装完成。</p>
 <p>这样的Windows 7 升级Windows 10是不是非常神速呢？看了这篇文章，你是不是又可以省下一顿饭钱了？</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2019-09-22-装逼神器-词云-word-cloud/"><span class="mono">← Newer</span>装逼神器——词云(Word Cloud)</a><a class="next" href="/blog/2019-08-23-记近日windows-10更新的极不愉快体验/"><span class="mono">Older →</span>记近日Windows 10更新的极不愉快体验</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2019-09-22-装逼神器-词云-word-cloud/"><span>Newer</span><b>装逼神器——词云(Word Cloud)</b></a><a class="next" href="/blog/2019-08-23-记近日windows-10更新的极不愉快体验/"><span>Older</span><b>记近日Windows 10更新的极不愉快体验</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

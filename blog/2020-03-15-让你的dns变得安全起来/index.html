@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--lilac)">
+  <article class="post wrap" style="--accent:var(--pink)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.03.15 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.03.15, 中文</p>
       <h1>让你的DNS变得安全起来</h1>
       <p class="lede">随着世界局势的快速发展和网络技术的飞速进步，许多传统的互联网协议逐渐被更为安全的新协议取缔。例如，HTTP协议被HTTPS协议取代，Telnet协议被SSH协议取代，FTP协议（部分地）被SFTP协议取代。但是就目前来说，全世界大部分人所使用的域名解析系统依然使用老旧的DNS协议。这篇文章中我将会简要介绍一下DNS协议的安全替代方法。</p>
-      <div class="tags"><span class="chip">DNS over HTTPS</span><span class="chip">DNS</span><span class="chip">DNS协议</span><span class="chip">DNSSec</span><span class="chip">DNS-over-TLS</span><span class="chip">本地DNS服务器</span><span class="chip">私有DNS</span><span class="chip">私有</span><span class="chip">安全</span><span class="chip">网络安全</span><span class="chip">DNSCrypt</span><span class="chip">Cloudflare</span><span class="chip">红鱼</span><span class="chip">GeekDNS</span><span class="chip">Firefox</span><span class="chip">Android</span><span class="chip">AdGuard</span><span class="chip">AuroraDNS</span><span class="chip">DNS服务器</span><span class="chip">信息安全</span></div>
+      <div class="tags"><span>DNS over HTTPS</span><span>DNS</span><span>DNS协议</span><span>DNSSec</span><span>DNS-over-TLS</span><span>本地DNS服务器</span><span>私有DNS</span><span>私有</span><span>安全</span><span>网络安全</span><span>DNSCrypt</span><span>Cloudflare</span><span>红鱼</span><span>GeekDNS</span><span>Firefox</span><span>Android</span><span>AdGuard</span><span>AuroraDNS</span><span>DNS服务器</span><span>信息安全</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     
     <div class="prose zh">
@@ -80,12 +94,14 @@ com.android.settings.Settings$NetworkDashboardActivity
 </li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-03-22-利用ai分离人声和乐器/"><span class="mono">← Newer</span>利用AI分离人声和乐器</a><a class="next" href="/blog/2020-03-08-是时候转变一下自己的文章风格了/"><span class="mono">Older →</span>是时候转变一下自己的文章风格了</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-03-22-利用ai分离人声和乐器/"><span>Newer</span><b>利用AI分离人声和乐器</b></a><a class="next" href="/blog/2020-03-08-是时候转变一下自己的文章风格了/"><span>Older</span><b>是时候转变一下自己的文章风格了</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--gold)">
+  <article class="post wrap" style="--accent:var(--teal)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.03.22 · 中文</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.03.22, 中文</p>
       <h1>利用AI分离人声和乐器</h1>
       <p class="lede">最近发现一个很棒的网站，可以把一段音频中的不同乐器和人声给分离出来。这个网站利用AI进行分离，而不是使用传统软件左右声道对比的方式，所以可以应用于任何音频。这篇文章我讲讲使用这个网站的体验。</p>
-      <div class="tags"><span class="chip">AI</span><span class="chip">深度学习</span><span class="chip">分离人声</span><span class="chip">乐器</span><span class="chip">音乐</span><span class="chip">人工智能</span></div>
+      <div class="tags"><span>AI</span><span>深度学习</span><span>分离人声</span><span>乐器</span><span>音乐</span><span>人工智能</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     
     <div class="prose zh">
@@ -37,12 +51,14 @@
 <p>在下面可以选择分离模式：分离人声和乐器（Vocals + Instrumental ）或者分离所有组分（Vocals + Drums + Instruments + Other）。点击中间的输入框输入自己的电子邮件地址，然后点击<code>Upload MP3</code>，选择自己的音频上传即可。等待服务器处理完成后，系统将会自动将音频发送到输入的邮箱。</p>
 <p>就效果来说，显然是没有利用立体声分离的效果好，但是这最关键在于可以分离单声道音频。</p>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-03-29-今天尝试抓包遇到的尴尬事/"><span class="mono">← Newer</span>今天尝试抓包遇到的尴尬事</a><a class="next" href="/blog/2020-03-15-让你的dns变得安全起来/"><span class="mono">Older →</span>让你的DNS变得安全起来</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-03-29-今天尝试抓包遇到的尴尬事/"><span>Newer</span><b>今天尝试抓包遇到的尴尬事</b></a><a class="next" href="/blog/2020-03-15-让你的dns变得安全起来/"><span>Older</span><b>让你的DNS变得安全起来</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>

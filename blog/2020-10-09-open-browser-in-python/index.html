@@ -13,22 +13,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/motion.js"></script>
 
 </head>
 <body>
-<div class="wrap">
-  <header class="bar">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
     <a class="logo" href="/"><i></i>ZJZH.ME</a>
-    <nav class="mono"><a href="/">Home</a><a href="/#publications">Publications</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  </header>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#news">News</a>
+      <a href="/#publications">Publications</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/blog/" aria-current="true">Blog</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <article class="post" style="--accent:var(--gold)">
+  <article class="post wrap" style="--accent:var(--mauve)">
     <header class="post-head">
-      <div class="kicker mono"><b></b><a href="/blog/">Blog</a> · 2020.10.09 · English</div>
+      <p class="crumb"><a class="ln" href="/blog/">Blog</a>, 2020.10.09, English</p>
       <h1>Open Browser in Python</h1>
       <p class="lede">We can use webbrowser module to open browser in Python.</p>
-      <div class="tags"><span class="chip">Python</span><span class="chip">Browser</span></div>
+      <div class="tags"><span>Python</span><span>Browser</span></div>
+      <div class="slash" aria-hidden="true"><i></i><i></i></div>
     </header>
     <figure class="cover"><img src="/blog/img/ea23dc0c78c3.jpg" alt=""></figure>
     <div class="prose">
@@ -58,12 +72,14 @@
 <li>https://docs.python.org/3.7/library/webbrowser.html</li>
 </ol>
     </div>
-    <nav class="pager"><a class="prev" href="/blog/2020-10-09-python-web-server-from-scratch/"><span class="mono">← Newer</span>Python Web Server from Scratch</a><a class="next" href="/blog/2020-10-09-hello-world/"><span class="mono">Older →</span>Hello World</a></nav>
+    <nav class="pager"><a class="prev" href="/blog/2020-10-09-python-web-server-from-scratch/"><span>Newer</span><b>Python Web Server from Scratch</b></a><a class="next" href="/blog/2020-10-09-hello-world/"><span>Older</span><b>Hello World</b></a></nav>
   </article>
-  <footer class="mono">
-    <span>© 2026 Zijian Zhang · <a href="/">zjzh.me</a> · <a href="/blog/atom.xml">Atom</a></span>
-    <span class="stripes" aria-hidden="true"><i style="background:var(--teal)"></i><i style="background:var(--pink)"></i><i style="background:var(--gold)"></i><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i></span>
-  </footer>
-</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Zijian Zhang</b>© 2026</p>
+    <nav aria-label="Footer"><a class="ln" href="/">Home</a><a class="ln" href="/blog/atom.xml">Atom feed</a><a class="ln" href="#main">Back to top</a></nav>
+  </div>
+</footer>
 </body>
 </html>
